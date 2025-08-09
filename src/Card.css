@@ -1,0 +1,45 @@
+.libro-card{
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.libro-card .card-header .texto{
+    display: flex;
+    flex-direction: column;
+}
+
+.libro-card .card-header .texto h4{
+    font-weight: 300;
+}
+
+.libro-card .card-cuerpo{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.libro-card h3{
+    font-size: 20px;
+}
+
+.libro-card .card-footer{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.libro-card .card-footer button{
+    border: none;
+    background-color: #E7001D;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.libro-card .card-footer button a{
+     color: #FFF;
+     font-weight: bold;
+}

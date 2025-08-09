@@ -1,24 +1,42 @@
-import logo from './logo.svg';
+import LibrosContainer from './LibroContainer';
 import './App.css';
+import './LibroContainer.css';
+import './Card.css';
+import { useState } from 'react';
 
 function App() {
+  const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
+  const categorias = ['Todas', 'CSS', 'JavaScript', 'React'];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+     <>
+            <header className="encabezado-biblioteca">
+                <div className="contenedor-logo">
+                    <h1>URL Biblioteca</h1>
+                </div>
+                <nav className="nav-bar">
+                    <a href=''>Inicio</a>
+                    <a href=''>Biblioteca</a>
+                    <a href=''>Mis libros</a>
+                </nav>
+            </header>
+            <section className='biblioteca'>
+              
+              <div className='contenedor-categoria'>
+                {categorias.map((categoria)=>(
+                  <button key={categoria} onClick={()=>setCategoriaFiltro(categoria)} className={`filtro-btn ${
+                  categoriaFiltro === categoria ? 'active' : ''}`}>
+                    {categoria === 'Todas' ? 'Todas' : categoria}
+                  </button>
+                ))}
+              </div>
+              
+
+              <LibrosContainer categoriaFiltro={categoriaFiltro}></LibrosContainer>
+              
+              
+            </section>
+      </>
   );
 }
 
